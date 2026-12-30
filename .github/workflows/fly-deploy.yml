@@ -1,0 +1,174 @@
+# Mise — Hack-mas 2026 · GitHub Actions deploy to a Fly.io Sprite (no local flyctl CLI needed)
+#
+# WHY THIS IS NOT `flyctl deploy` + fly.toml + Dockerfile:
+#   Fly.io Sprites are a separate product from Fly Machines.
+#   https://docs.fly.io/skill.md: "Sprites (Sprites 1 and 2) are a separate product with their own
+#   docs and API. Do not apply Machine or fly.toml guidance to them."
+#   A Sprite is created and filled with `fly sprites ...` commands; the GitHub connector
+#   (sprite.internal gateway) only exists inside a Sprite. So this workflow drives the same
+#   `fly sprites` commands as scripts/run_on_sprite.sh from a GitHub-hosted runner.
+#
+# ONE-TIME SETUP (browser only — see deploy-staged/README.md):
+#   1) This file lives at .github/workflows/fly-deploy.yml in the PUBLIC GitHub repo root
+#      (copy deploy-staged/.github/ into the repo root before pushing).
+#   2) Fly.io dashboard → your org → Sprites → Tokens
+#        https://fly.io/dashboard/<org-slug>/sprites/tokens → Create token → copy `fm2_...`
+#      GitHub repo → Settings → Secrets and variables → Actions
+#        Secret   SPRITE_TOKEN      = that fm2_... Sprites token
+#        Variable FLY_ORG           = <org-slug>
+#        Variable MISE_GITHUB_REPO  = <owner>/<repo>   (the PRIVATE ledger repo, e.g. changhyun512-glitch/mise-kitchen)
+#   3) Actions → "Mise · Deploy to Fly.io Sprite" → Run workflow.
+#      Before FLY_ORG / MISE_GITHUB_REPO are set the job is skipped (so an early push does nothing).
+#
+# NEVER put the token in a file, a variable, a commit or a log line. It is read from secrets only.
+
+name: Mise · Deploy to Fly.io Sprite
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "mise/**"
+      - "scripts/run_on_sprite.sh"
+      - "README.md"
+      - ".github/workflows/fly-deploy.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mise-sprite-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy Mise to Sprite (fly sprites)
+    if: ${{ vars.FLY_ORG != '' && vars.MISE_GITHUB_REPO != '' }}
+    runs-on: ubuntu-latest
+    env:
+      FLY_ORG: ${{ vars.FLY_ORG }}
+      MISE_GITHUB_REPO: ${{ vars.MISE_GITHUB_REPO }}
+      SPRITE: mise
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Install flyctl (v0.5.34+ is required for `fly sprites` on Sprites 2)
+        uses: superfly/flyctl-actions/setup-flyctl@master
+
+      - name: Add a `fly` wrapper around flyctl
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          printf '#!/usr/bin/env bash\nexec flyctl "$@"\n' > "$RUNNER_TEMP/bin/fly"
+          chmod +x "$RUNNER_TEMP/bin/fly"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      - name: Preflight — token, org and ledger repo are present, token works
+        shell: bash
+        env:
+          SPRITE_TOKEN: ${{ secrets.SPRITE_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${SPRITE_TOKEN:-}" ]; then
+            echo "::error::Missing repository secret SPRITE_TOKEN (Fly.io dashboard → org → Sprites → Tokens)."
+            exit 1
+          fi
+          test -n "$FLY_ORG" || { echo "::error::Missing repository variable FLY_ORG (org slug)."; exit 1; }
+          test -n "$MISE_GITHUB_REPO" || { echo "::error::Missing repository variable MISE_GITHUB_REPO (owner/repo)."; exit 1; }
+          echo "org: $FLY_ORG · sprite: $SPRITE · ledger repo: $MISE_GITHUB_REPO"
+          flyctl version
+          # Proves the Sprites token works (never prints the token itself).
+          fly sprites list -o "$FLY_ORG"
+
+      - name: Create the Sprite if it does not exist yet (skip-console, label hackmas)
+        shell: bash
+        env:
+          SPRITE_TOKEN: ${{ secrets.SPRITE_TOKEN }}
+        run: |
+          set -euo pipefail
+          if fly sprites info -o "$FLY_ORG" "$SPRITE" >/dev/null 2>&1; then
+            echo "Sprite '$SPRITE' already exists — reusing it."
+          else
+            fly sprites create -o "$FLY_ORG" "$SPRITE" --skip-console --label hackmas
+          fi
+
+      - name: Push the Mise code into the Sprite (/home/sprite/mise/)
+        shell: bash
+        env:
+          SPRITE_TOKEN: ${{ secrets.SPRITE_TOKEN }}
+        run: |
+          set -euo pipefail
+          fly sprites file push -o "$FLY_ORG" -s "$SPRITE" --recursive --parents \
+            mise README.md scripts /home/sprite/mise/
+
+      - name: Seed the sample fridge once
+        shell: bash
+        env:
+          SPRITE_TOKEN: ${{ secrets.SPRITE_TOKEN }}
+        run: |
+          set -euo pipefail
+          fly sprites exec -o "$FLY_ORG" -s "$SPRITE" --timeout 2m -- \
+            sh -lc 'cd /home/sprite/mise && python3 -m mise seed'
+
+      - name: Register the http service on port 8080 (with the private ledger repo)
+        shell: bash
+        env:
+          SPRITE_TOKEN: ${{ secrets.SPRITE_TOKEN }}
+        run: |
+          set -euo pipefail
+          fly sprites services register -o "$FLY_ORG" -s "$SPRITE" http \
+            --port 8080 --protocol http \
+            --cwd /home/sprite/mise \
+            --env "MISE_GITHUB_REPO=${MISE_GITHUB_REPO}" \
+            -- python3 -m mise web --host 0.0.0.0 --port 8080
+
+      - name: Make the Sprite URL public (judges must be able to open it)
+        shell: bash
+        env:
+          SPRITE_TOKEN: ${{ secrets.SPRITE_TOKEN }}
+        run: |
+          set -euo pipefail
+          fly sprites config update -o "$FLY_ORG" "$SPRITE" --url-auth public
+
+      - name: Read the public URL and write it to the job summary
+        id: url
+        shell: bash
+        env:
+          SPRITE_TOKEN: ${{ secrets.SPRITE_TOKEN }}
+        run: |
+          set -euo pipefail
+          RAW="$(fly sprites url -o "$FLY_ORG" -s "$SPRITE")"
+          echo "$RAW"
+          URL="$(printf '%s\n' "$RAW" | grep -Eo 'https://[^[:space:]"]+' | head -n 1 || true)"
+          echo "url=$URL" >> "$GITHUB_OUTPUT"
+          {
+            echo "## Mise — Hack-mas 2026 (Fly.io Sprite)"
+            echo ""
+            echo "- Sprite: \`${SPRITE}\` in org \`${FLY_ORG}\` (public URL auth)"
+            echo "- Ledger repo: \`${MISE_GITHUB_REPO}\`"
+            echo "- **Public URL:** ${URL:-see the job log above}"
+            echo ""
+            echo "Next: Fly dashboard → org → Sprites → Connectors → Add connection → GitHub (OAuth) →"
+            echo "Name Prefix \`mise\` → Save. Then re-run this workflow to check \`match: connected\`."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Verify — health check and GitHub connector status (non-fatal until connector OAuth is done)
+        continue-on-error: true
+        shell: bash
+        env:
+          SPRITE_TOKEN: ${{ secrets.SPRITE_TOKEN }}
+          SPRITE_URL: ${{ steps.url.outputs.url }}
+        run: |
+          set -uo pipefail
+          echo "== health via the public URL =="
+          if [ -n "${SPRITE_URL:-}" ]; then
+            curl -sS -m 30 -o /dev/null -w "HTTP %{http_code}\n" "$SPRITE_URL/api/health" || true
+            curl -sS -m 30 "$SPRITE_URL/api/health" || true
+            echo ""
+          fi
+          echo "== connector (from inside the Sprite) =="
+          fly sprites connectors find -o "$FLY_ORG" -s "$SPRITE" --json github || true
+          fly sprites exec -o "$FLY_ORG" -s "$SPRITE" --timeout 1m -- \
+            sh -lc 'cd /home/sprite/mise && python3 -m mise connector' || true
