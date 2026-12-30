@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mise — Kitchen Memory Agent on a Fly.io Sprite</title>
+<style>
+  :root {
+    --red: #b91c1c;
+    --red-dark: #7f1d1d;
+    --green: #166534;
+    --green-dark: #14532d;
+    --cream: #fff8ec;
+    --cream-2: #fff1d6;
+    --ink: #2b1a12;
+    --muted: #7a6255;
+    --gold: #f59e0b;
+    --line: #e7d3b0;
+    --hot: #dc2626;
+    --warn: #b45309;
+    --ok: #15803d;
+    --shadow: 0 8px 0 rgba(127, 29, 29, .18), 0 14px 28px rgba(60, 20, 10, .14);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+    background-color: #8f1d1d;
+    background-image:
+      radial-gradient(circle at 20px 20px, rgba(255,255,255,.14) 3px, transparent 4px),
+      radial-gradient(circle at 60px 60px, rgba(255,255,255,.10) 3px, transparent 4px),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.07) 0 6px, transparent 6px 18px),
+      linear-gradient(180deg, #7f1d1d 0%, #991b1b 55%, #166534 55.2%, #14532d 100%);
+    background-size: 80px 80px, 80px 80px, auto, auto;
+    min-height: 100vh;
+    padding-bottom: 40px;
+  }
+  body.plain {
+    background: #fbf3e4;
+    background-image: none;
+  }
+  header {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+    padding: 16px 22px;
+    background: linear-gradient(90deg, #fff8ec 0%, #fff1d6 100%);
+    border-bottom: 6px dashed #b91c1c;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo { font-size: 40px; line-height: 1; filter: drop-shadow(0 3px 0 rgba(0,0,0,.15)); }
+  h1 { margin: 0; font-size: 30px; letter-spacing: -0.5px; color: var(--red); }
+  .brand p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+  .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  button {
+    font: inherit; cursor: pointer;
+    border: 2px solid var(--red-dark);
+    background: #fff;
+    color: var(--red-dark);
+    border-radius: 11px;
+    padding: 7px 12px;
+    font-weight: 700;
+    box-shadow: 0 3px 0 var(--red-dark);
+    transition: transform .05s ease, box-shadow .05s ease;
+  }
+  button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--red-dark); }
+  button.primary { background: var(--red); color: #fff; }
+  button.small { padding: 4px 8px; font-size: 12px; border-radius: 8px; box-shadow: 0 2px 0 var(--red-dark); }
+  main { max-width: 1180px; margin: 0 auto; padding: 18px 16px 0; }
+
+  .hero {
+    display: grid; grid-template-columns: 250px 1fr; gap: 18px;
+    background: var(--cream);
+    border: 4px solid var(--red-dark);
+    border-radius: 22px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+  .sweater-wrap { text-align: center; }
+  .sweater-wrap svg { width: 100%; max-width: 220px; height: auto; display: block; margin: 0 auto; }
+  .sweater-caption { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .hero-info { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill { font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 999px; border: 2px solid var(--line); background: #fff; }
+  .pill.live { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .pill.mock { background: #fef3c7; border-color: #d97706; color: #78350f; }
+  .ask { display: flex; gap: 8px; }
+  .ask input, .card input {
+    flex: 1; min-width: 0; font: inherit; padding: 10px 12px;
+    border: 2px solid var(--red-dark); border-radius: 12px; background: #fff;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips button { box-shadow: none; border-width: 1.5px; background: #fff7e6; font-weight: 600; }
+  .reply {
+    white-space: pre-wrap; font-size: 14px; line-height: 1.5;
+    background: #fff; border: 2px dashed var(--line); border-radius: 12px; padding: 9px 12px;
+    min-height: 42px;
+  }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .card {
+    background: var(--cream);
+    border: 4px solid var(--red-dark);
+    border-radius: 20px;
+    padding: 14px 16px 16px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+  .card h2 { margin: 0 0 10px; font-size: 19px; color: var(--red-dark); display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .card h2 .sub { font-size: 12px; color: var(--muted); font-weight: 500; }
+
+  ul.items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 420px; overflow: auto; }
+  li.item {
+    display: flex; align-items: center; gap: 8px;
+    background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 7px 9px;
+  }
+  li.item .badge { font-size: 12px; font-weight: 800; white-space: nowrap; padding: 3px 7px; border-radius: 8px; background: #f1f5f9; }
+  li.item.tone-hot { border-color: #fca5a5; background: #fff5f5; }
+  li.item.tone-hot .badge { background: #fee2e2; color: #991b1b; }
+  li.item.tone-bad { border-color: #d1d5db; background: #f3f4f6; color: #6b7280; }
+  li.item.tone-warn .badge { background: #fef3c7; color: #92400e; }
+  li.item.tone-ok .badge { background: #dcfce7; color: #166534; }
+  li.item .iname { flex: 1; min-width: 0; font-weight: 700; }
+  li.item .iname small { display: block; font-weight: 500; color: var(--muted); font-size: 12px; }
+  li.item .iact { display: flex; gap: 4px; }
+
+  .recipes { display: flex; flex-direction: column; gap: 10px; }
+  .recipe { background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+  .r-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+  .r-head strong { font-size: 17px; color: var(--red-dark); }
+  .r-en { font-size: 12px; color: var(--muted); }
+  .r-time { font-size: 12px; color: var(--muted); }
+  .r-match { margin-left: auto; font-size: 12px; font-weight: 800; background: #dcfce7; color: #14532d; border-radius: 999px; padding: 2px 8px; }
+  .r-chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 7px 0; }
+  .r-chip { font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1.5px solid var(--line); background: #f8fafc; }
+  .r-chip.hot { background: #fee2e2; border-color: #fca5a5; color: #991b1b; font-weight: 700; }
+  .r-chip.miss { background: #fff7ed; border-color: #fdba74; color: #9a3412; }
+  .recipe details { font-size: 13px; color: #43382f; }
+  .recipe details ol { margin: 6px 0 4px; padding-left: 20px; }
+  .recipe .tip { color: var(--muted); margin: 4px 0 0; }
+  .r-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .r-actions button { box-shadow: none; border-width: 1.5px; font-size: 12px; padding: 5px 8px; background: #fff7e6; }
+
+  form { display: flex; gap: 8px; margin-bottom: 8px; }
+  ul.checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+  ul.checks li { display: flex; align-items: center; gap: 8px; background: #fff; border: 2px solid var(--line); border-radius: 10px; padding: 6px 9px; }
+  ul.checks li.done span.name { text-decoration: line-through; color: var(--muted); }
+  ul.checks li span.name { flex: 1; font-weight: 600; }
+  .timer-row { display: flex; align-items: center; gap: 8px; background: #fff; border: 2px solid var(--line); border-radius: 10px; padding: 6px 9px; margin-bottom: 5px; font-size: 14px; }
+  .timer-row.due { background: #fee2e2; border-color: #f87171; }
+  .timer-row .tlabel { flex: 1; font-weight: 700; }
+  .prep-item { display: flex; gap: 8px; align-items: flex-start; background: #fff; border: 2px solid var(--line); border-radius: 10px; padding: 6px 9px; margin-bottom: 5px; font-size: 13px; cursor: pointer; }
+  .prep-item.done { text-decoration: line-through; color: var(--muted); }
+  ul.notes { list-style: none; margin: 8px 0 0; padding: 0; font-size: 13px; color: #43382f; }
+  ul.notes li { padding: 3px 0; border-bottom: 1px dashed var(--line); }
+  ul.notes small { color: var(--muted); }
+  .empty { color: var(--muted); font-size: 13px; padding: 6px 2px; }
+  footer { text-align: center; color: #fff7e6; font-size: 12px; margin-top: 22px; line-height: 1.7; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
+  body.plain footer { color: var(--muted); text-shadow: none; }
+
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; }
+    .hero { grid-template-columns: 1fr; }
+    .sweater-wrap svg { max-width: 170px; }
+  }
+</style>
+</head>
+<body class="sweater">
+<header>
+  <div class="brand">
+    <span class="logo">🧊</span>
+    <div>
+      <h1>Mise</h1>
+      <p>Kitchen Memory · a personal agent on a Fly.io Sprite</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button id="btnSweater" title="Toggle the tacky Christmas sweater theme">🧶 Ugly sweater: ON</button>
+    <button id="btnRestore">⬇️ Restore</button>
+    <button id="btnSync" class="primary">☁️ Sync GitHub</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="sweater-wrap">
+      <svg viewBox="0 0 240 200" role="img" aria-label="Mise's Christmas sweater">
+        <!-- sleeves + body -->
+        <path d="M85 30 Q120 54 155 30 L175 42 L215 120 L188 138 L170 100 L170 182 Q120 194 70 182 L70 100 L52 138 L25 120 L65 42 Z"
+              fill="#b91c1c" stroke="#7f1d1d" stroke-width="4" stroke-linejoin="round"/>
+        <!-- knit stripes -->
+        <path d="M70 62 H170 M70 86 H170 M70 150 H170 M70 168 H170" stroke="#fde68a" stroke-width="3" stroke-dasharray="6 5" opacity=".75"/>
+        <path d="M70 74 H170 M70 158 H170" stroke="#166534" stroke-width="5" opacity=".55"/>
+        <!-- cuffs -->
+        <path d="M25 120 L52 138 L46 148 L19 130 Z" fill="#166534" stroke="#14532d" stroke-width="3"/>
+        <path d="M215 120 L188 138 L194 148 L221 130 Z" fill="#166534" stroke="#14532d" stroke-width="3"/>
+        <!-- collar -->
+        <path d="M85 30 Q120 54 155 30" stroke="#fde68a" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <!-- fixed motifs on sleeves -->
+        <text x="52" y="102" font-size="17" text-anchor="middle">❄️</text>
+        <text x="190" y="100" font-size="17" text-anchor="middle">⛄</text>
+        <text x="120" y="24" font-size="16" text-anchor="middle">🔔</text>
+        <!-- patches knitted by rescuing ingredients -->
+        <g id="sweaterPatches"></g>
+        <!-- dropped stitches for wasted items -->
+        <g id="sweaterDropped"></g>
+      </svg>
+      <div class="sweater-caption">Every rescued cook knits a patch 🧶<br>every tossed item drops a stitch ✂️</div>
+    </div>
+
+    <div class="hero-info">
+      <div class="pills">
+        <span id="pillConnector" class="pill">connector…</span>
+        <span id="pillToday" class="pill">…</span>
+        <span id="pillStats" class="pill">…</span>
+      </div>
+      <form id="askForm" class="ask">
+        <input id="askInput" autocomplete="off"
+               placeholder="냉장고에 말 걸기 — 두부 1모 냉장 +1d · 뭐 먹지 · 먼저 먹어 · 타이머 9분 김치찌개">
+        <button type="submit" class="primary">Ask Mise</button>
+      </form>
+      <div class="chips">
+        <button data-ask="뭐 먹지">🍽️ 뭐 먹지</button>
+        <button data-ask="먼저 먹어">⏰ 먼저 먹어</button>
+        <button data-ask="타이머 9분 김치찌개">⏱️ 타이머 9분</button>
+        <button data-ask="상태">📊 상태</button>
+        <button id="btnSeed" title="Load a sample Seoul solo-chef December fridge">🧊 샘플 냉장고 채우기</button>
+      </div>
+      <div id="reply" class="reply">안녕! 냉장고에 말을 걸어 보세요. 샘플 냉장고를 채우면 데모가 바로 시작돼요.</div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2>⏰ Eat-First Radar <span class="sub" id="urgentCount"></span></h2>
+      <ul id="itemList" class="items"></ul>
+    </section>
+
+    <section class="card">
+      <h2>🍲 Tonight's Rescue <span class="sub">임박한 재료를 먼저 쓰는 레시피</span></h2>
+      <div id="recipeList" class="recipes"></div>
+    </section>
+
+    <section class="card">
+      <h2>🛒 Shopping List <span class="sub">GitHub 이슈 [Mise] Shopping list와 동기화</span></h2>
+      <form id="shopForm">
+        <input id="shopInput" autocomplete="off" placeholder="장볼 것 추가 (예: 고춧가루 · 계란 10개)">
+        <button type="submit">담기</button>
+      </form>
+      <ul id="shopList" class="checks"></ul>
+    </section>
+
+    <section class="card">
+      <h2>⏱️ Service Memory <span class="sub">타이머 · 조리 체크리스트 · 인수인계 메모</span></h2>
+      <div id="timers"></div>
+      <div id="prep"></div>
+      <form id="noteForm">
+        <input id="noteInput" autocomplete="off" placeholder="메모 (예: 다음엔 소금 줄이기)">
+        <button type="submit">남기기</button>
+      </form>
+      <ul id="notes" class="notes"></ul>
+    </section>
+  </div>
+
+  <footer>
+    Mise runs on a <strong>Fly.io Sprite</strong> · GitHub is reached through a <strong>Sprites connector</strong> (the token never enters the Sprite) ·
+    demo data only · Mise is not a food-safety tool — always check dates and smell for yourself.
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var S = null;
+  var PATCH_SLOTS = [
+    [88, 70], [120, 66], [152, 70],
+    [88, 104], [120, 100], [152, 104],
+    [88, 136], [120, 132], [152, 136],
+    [104, 160], [136, 160]
+  ];
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+  function byId(id) { return document.getElementById(id); }
+  function showReply(text) { byId("reply").textContent = text; }
+
+  function api(path, body) {
+    return fetch(path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body || {})
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j.state) { S = j.state; render(); }
+      if (j.reply !== undefined) showReply(j.reply);
+      else if (!j.ok) showReply("⚠️ " + (j.error || "요청 실패"));
+      return j;
+    }).catch(function (e) { showReply("⚠️ 네트워크 오류: " + e); });
+  }
+
+  function loadState() {
+    return fetch("/api/state").then(function (r) { return r.json(); }).then(function (j) {
+      if (j.ok) { S = j.state; render(); }
+    }).catch(function () {});
+  }
+
+  // ---- actions ------------------------------------------------------------
+  window.miseAsk = function (text) { showReply("… 생각 중"); api("/api/ask", { text: text }); };
+  window.miseUse = function (id) { api("/api/use", { id: id }); };
+  window.miseToss = function (id) { api("/api/toss", { id: id }); };
+  window.miseCook = function (id, leftover) { api("/api/cook", { recipe_id: id, leftover: !!leftover }); };
+  window.misePrep = function (id) { api("/api/prep", { recipe_id: id }); };
+  window.misePrepToggle = function (id) { api("/api/prep/toggle", { id: id }); };
+  window.miseTimerDone = function (id) { api("/api/timer/complete", { id: id }); };
+  window.miseShopToggle = function (id) { api("/api/shop/toggle", { id: id }); };
+  window.miseShopRemove = function (id) { api("/api/shop/remove", { id: id }); };
+  window.miseShopAdd = function (name) { api("/api/shop/add", { name: name }); };
+
+  function addMissing(recipeId) {
+    if (!S) return;
+    var rec = S.recipes.find(function (r) { return r.recipe.id === recipeId; });
+    if (!rec) return;
+    var jobs = rec.missing.map(function (m) { return api("/api/shop/add", { name: m }); });
+    Promise.all(jobs).then(function () { showReply("🛒 부족한 재료 " + rec.missing.length + "개를 장보기 목록에 담았어요."); });
+  }
+  window.miseAddMissing = addMissing;
+
+  // ---- render -------------------------------------------------------------
+  function renderSweater() {
+    var stats = S.stats || {};
+    var patches = stats.patches || [];
+    var html = "";
+    patches.slice(0, PATCH_SLOTS.length).forEach(function (p, i) {
+      var xy = PATCH_SLOTS[i];
+      html += '<text x="' + xy[0] + '" y="' + xy[1] + '" font-size="21" text-anchor="middle">' + esc(p) + "</text>";
+    });
+    byId("sweaterPatches").innerHTML = html;
+
+    var dropped = Math.min(stats.dropped || 0, 7);
+    var dh = "";
+    for (var i = 0; i < dropped; i++) {
+      dh += '<text x="' + (86 + i * 11) + '" y="192" font-size="11" text-anchor="middle">✂️</text>';
+    }
+    byId("sweaterDropped").innerHTML = dh;
+  }
+
+  function renderPills() {
+    var c = S.connector || {};
+    var pill = byId("pillConnector");
+    if (c.mode === "live" && c.repo) {
+      pill.textContent = "🟢 GitHub LIVE · gateway · " + c.repo;
+      pill.className = "pill live";
+    } else if (c.mode === "live") {
+      pill.textContent = "🟢 connector connected · ⚠️ MISE_GITHUB_REPO 미설정";
+      pill.className = "pill live";
+    } else {
+      pill.textContent = "🟡 MOCK (local) · Sprites 커넥터 없음";
+      pill.className = "pill mock";
+      pill.title = c.detail || "";
+    }
+    byId("pillToday").textContent = "📅 " + S.today + " (KST)";
+    var st = S.stats || {};
+    byId("pillStats").textContent = "🧶 구조 " + st.rescued + " · 버림 " + st.wasted + " · 패치 " + (st.patches || []).length;
+    byId("urgentCount").textContent = "임박 " + (S.eat_first || []).length + "개 · 전체 " + st.items + "개";
+  }
+
+  function renderItems() {
+    var items = S.items || [];
+    if (!items.length) {
+      byId("itemList").innerHTML = '<li class="empty">냉장고가 비었어요. 🧊 샘플 냉장고 채우기를 눌러 보세요.</li>';
+      return;
+    }
+    byId("itemList").innerHTML = items.map(function (v) {
+      return '<li class="item tone-' + esc(v.tone) + '">' +
+        '<span class="badge">' + esc(v.badge) + "</span>" +
+        '<span class="iname">' + esc(v.name) + " " + Number(v.qty) + esc(v.unit) +
+          "<small>" + esc(v.storage) + " · " + esc(v.expires || "기한 없음") + (v.note ? " · " + esc(v.note) : "") + "</small></span>" +
+        '<span class="iact">' +
+          '<button class="small" onclick="miseUse(\'' + esc(v.id) + '\')">먹음</button>' +
+          '<button class="small" onclick="miseToss(\'' + esc(v.id) + '\')">버림</button>' +
+        "</span></li>";
+    }).join("");
+  }
+
+  function renderRecipes() {
+    var recs = S.recipes || [];
+    if (!recs.length) {
+      byId("recipeList").innerHTML = '<div class="empty">재료가 부족해 추천할 레시피가 없어요. 재료를 몇 개 더 넣어 보세요.</div>';
+      return;
+    }
+    byId("recipeList").innerHTML = recs.map(function (s) {
+      var r = s.recipe;
+      var chips = "";
+      (s.matched_items || []).forEach(function (m) {
+        var hot = (m.days_left !== null && m.days_left <= 2);
+        chips += '<span class="r-chip ' + (hot ? "hot" : "") + '">' + (hot ? "⏰ " : "✅ ") + esc(m.name) +
+          (hot ? " D-" + m.days_left : "") + "</span>";
+      });
+      (s.missing || []).forEach(function (m) {
+        chips += '<span class="r-chip miss">🛒 ' + esc(m) + "</span>";
+      });
+      var steps = (r.steps || []).map(function (st) { return "<li>" + esc(st) + "</li>"; }).join("");
+      var rid = esc(r.id);
+      return '<div class="recipe">' +
+        '<div class="r-head"><strong>' + esc(r.name) + "</strong>" +
+          '<span class="r-en">' + esc(r.name_en) + "</span>" +
+          '<span class="r-time">⏱️ ' + esc(r.time_min) + "분</span>" +
+          '<span class="r-match">매칭 ' + esc(s.coverage) + "%</span></div>" +
+        '<div class="r-chips">' + chips + "</div>" +
+        "<details><summary>조리 순서 " + (r.steps || []).length + "단계 · 팁</summary><ol>" + steps + "</ol>" +
+          (r.tip ? '<p class="tip">💡 ' + esc(r.tip) + "</p>" : "") + "</details>" +
+        '<div class="r-actions">' +
+          '<button onclick="miseCook(\'' + rid + '\', false)">🍲 조리 완료 (재고 차감)</button>' +
+          '<button onclick="miseCook(\'' + rid + '\', true)">🥡 조리 + 남은 음식 기록</button>' +
+          '<button onclick="misePrep(\'' + rid + '\')">📋 체크리스트</button>' +
+          (s.missing && s.missing.length ? '<button onclick="miseAddMissing(\'' + rid + '\')">🛒 부족 재료 담기</button>' : "") +
+        "</div></div>";
+    }).join("");
+  }
+
+  function renderShopping() {
+    var list = S.shopping || [];
+    if (!list.length) {
+      byId("shopList").innerHTML = '<li class="empty">장보기 목록이 비었어요. 레시피의 부족 재료를 담아 보세요.</li>';
+      return;
+    }
+    byId("shopList").innerHTML = list.map(function (s) {
+      return '<li class="' + (s.done ? "done" : "") + '">' +
+        '<input type="checkbox" ' + (s.done ? "checked" : "") + ' onchange="miseShopToggle(\'' + esc(s.id) + '\')">' +
+        '<span class="name">' + esc(s.name) + (s.qty ? " · " + esc(s.qty) : "") + "</span>" +
+        '<button class="small" onclick="miseShopRemove(\'' + esc(s.id) + '\')">✕</button></li>';
+    }).join("");
+  }
+
+  function renderService() {
+    var timers = S.timers || [];
+    byId("timers").innerHTML = timers.length ? timers.map(function (t) {
+      return '<div class="timer-row ' + (t.due ? "due" : "") + '">' +
+        '<span class="tlabel">⏱️ ' + esc(t.label) + "</span>" +
+        "<span>" + esc(t.remaining_label) + "</span>" +
+        '<button class="small" onclick="miseTimerDone(\'' + esc(t.id) + '\')">완료</button></div>';
+    }).join("") : '<div class="empty">걸린 타이머가 없어요. 위 입력창에 "타이머 9분 김치찌개"라고 말해 보세요.</div>';
+
+    var prep = S.prep || [];
+    byId("prep").innerHTML = prep.length ? prep.map(function (p) {
+      return '<div class="prep-item ' + (p.done ? "done" : "") + '" onclick="misePrepToggle(\'' + esc(p.id) + '\')">' +
+        '<span>' + (p.done ? "☑️" : "⬜") + "</span><span>" + esc(p.recipe) + " · " + esc(p.label) + "</span></div>";
+    }).join("") : "";
+
+    var notes = S.notes || [];
+    byId("notes").innerHTML = notes.map(function (n) {
+      return "<li>" + esc(n.text) + " <small>" + esc((n.at || "").slice(5, 16).replace("T", " ")) + "</small></li>";
+    }).join("");
+  }
+
+  function render() {
+    if (!S) return;
+    renderSweater();
+    renderPills();
+    renderItems();
+    renderRecipes();
+    renderShopping();
+    renderService();
+  }
+
+  // ---- wiring -------------------------------------------------------------
+  byId("askForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var el = byId("askInput");
+    var text = el.value.trim();
+    if (!text) return;
+    el.value = "";
+    window.miseAsk(text);
+  });
+  document.querySelectorAll("[data-ask]").forEach(function (b) {
+    b.addEventListener("click", function () { window.miseAsk(b.getAttribute("data-ask")); });
+  });
+  byId("btnSeed").addEventListener("click", function () { api("/api/seed", {}); });
+  byId("btnSync").addEventListener("click", function () { showReply("☁️ 동기화 중…"); api("/api/sync", {}); });
+  byId("btnRestore").addEventListener("click", function () { showReply("⬇️ 복원 중…"); api("/api/restore", {}); });
+  byId("shopForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var el = byId("shopInput");
+    var text = el.value.trim();
+    if (!text) return;
+    el.value = "";
+    api("/api/shop/add", { name: text });
+  });
+  byId("noteForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var el = byId("noteInput");
+    var text = el.value.trim();
+    if (!text) return;
+    el.value = "";
+    api("/api/note", { text: text });
+  });
+  byId("btnSweater").addEventListener("click", function () {
+    var plain = document.body.classList.toggle("plain");
+    byId("btnSweater").textContent = plain ? "🧶 Ugly sweater: OFF" : "🧶 Ugly sweater: ON";
+  });
+
+  loadState();
+  setInterval(loadState, 30000);
+})();
+</script>
+</body>
+</html>

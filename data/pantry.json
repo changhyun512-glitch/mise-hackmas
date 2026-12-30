@@ -1,0 +1,239 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-29T11:26:47+09:00",
+  "items": [
+    {
+      "id": "itm_fbd6c984",
+      "name": "두부",
+      "qty": 1.0,
+      "unit": "모",
+      "storage": "fridge",
+      "added": "2026-12-29",
+      "expires": "2026-12-30",
+      "note": "찬두부"
+    },
+    {
+      "id": "itm_6c077263",
+      "name": "밥",
+      "qty": 2.0,
+      "unit": "공기",
+      "storage": "fridge",
+      "added": "2026-12-29",
+      "expires": "2026-12-30",
+      "note": "어제 지은 밥"
+    },
+    {
+      "id": "itm_acc02309",
+      "name": "대파",
+      "qty": 1.0,
+      "unit": "단",
+      "storage": "fridge",
+      "added": "2026-12-29",
+      "expires": "2026-12-31",
+      "note": ""
+    },
+    {
+      "id": "itm_5cfd28fb",
+      "name": "애호박",
+      "qty": 1.0,
+      "unit": "개",
+      "storage": "fridge",
+      "added": "2026-12-29",
+      "expires": "2027-01-01",
+      "note": ""
+    },
+    {
+      "id": "itm_6d7d03bc",
+      "name": "당근",
+      "qty": 2.0,
+      "unit": "개",
+      "storage": "fridge",
+      "added": "2026-12-29",
+      "expires": "2027-01-06",
+      "note": ""
+    },
+    {
+      "id": "itm_4a239e79",
+      "name": "계란",
+      "qty": 10.0,
+      "unit": "개",
+      "storage": "fridge",
+      "added": "2026-12-29",
+      "expires": "2027-01-07",
+      "note": ""
+    },
+    {
+      "id": "itm_0d94bd96",
+      "name": "감자",
+      "qty": 4.0,
+      "unit": "개",
+      "storage": "pantry",
+      "added": "2026-12-29",
+      "expires": "2027-01-10",
+      "note": ""
+    },
+    {
+      "id": "itm_4965fba0",
+      "name": "돼지고기",
+      "qty": 300.0,
+      "unit": "g",
+      "storage": "freezer",
+      "added": "2026-12-29",
+      "expires": "2027-01-12",
+      "note": "제육용"
+    },
+    {
+      "id": "itm_a2e33909",
+      "name": "양파",
+      "qty": 3.0,
+      "unit": "개",
+      "storage": "pantry",
+      "added": "2026-12-29",
+      "expires": "2027-01-18",
+      "note": ""
+    },
+    {
+      "id": "itm_db5d35eb",
+      "name": "김치",
+      "qty": 500.0,
+      "unit": "g",
+      "storage": "fridge",
+      "added": "2026-12-29",
+      "expires": "2027-01-19",
+      "note": "배추김치"
+    },
+    {
+      "id": "itm_96faa4a1",
+      "name": "소시지",
+      "qty": 4.0,
+      "unit": "개",
+      "storage": "freezer",
+      "added": "2026-12-29",
+      "expires": "2027-01-28",
+      "note": ""
+    },
+    {
+      "id": "itm_062aee42",
+      "name": "마요네즈",
+      "qty": 1.0,
+      "unit": "병",
+      "storage": "fridge",
+      "added": "2026-12-29",
+      "expires": "2027-02-07",
+      "note": ""
+    },
+    {
+      "id": "itm_28135f0c",
+      "name": "밀가루",
+      "qty": 500.0,
+      "unit": "g",
+      "storage": "pantry",
+      "added": "2026-12-29",
+      "expires": "2027-02-27",
+      "note": ""
+    },
+    {
+      "id": "itm_cae6ca86",
+      "name": "된장",
+      "qty": 1.0,
+      "unit": "통",
+      "storage": "fridge",
+      "added": "2026-12-29",
+      "expires": "2027-03-29",
+      "note": ""
+    },
+    {
+      "id": "itm_b3e12fe9",
+      "name": "라면사리",
+      "qty": 2.0,
+      "unit": "개",
+      "storage": "pantry",
+      "added": "2026-12-29",
+      "expires": "2027-04-08",
+      "note": ""
+    },
+    {
+      "id": "itm_1cabde77",
+      "name": "고추장",
+      "qty": 1.0,
+      "unit": "통",
+      "storage": "fridge",
+      "added": "2026-12-29",
+      "expires": "2027-04-28",
+      "note": ""
+    },
+    {
+      "id": "itm_f33f6599",
+      "name": "간장",
+      "qty": 1.0,
+      "unit": "병",
+      "storage": "pantry",
+      "added": "2026-12-29",
+      "expires": "2027-06-27",
+      "note": ""
+    },
+    {
+      "id": "itm_97979fb3",
+      "name": "참기름",
+      "qty": 1.0,
+      "unit": "병",
+      "storage": "pantry",
+      "added": "2026-12-29",
+      "expires": "2027-06-27",
+      "note": ""
+    },
+    {
+      "id": "itm_cfbf9e08",
+      "name": "소금",
+      "qty": 1.0,
+      "unit": "봉",
+      "storage": "pantry",
+      "added": "2026-12-29",
+      "expires": "2027-10-25",
+      "note": ""
+    },
+    {
+      "id": "itm_551118f3",
+      "name": "마늘",
+      "qty": 1.0,
+      "unit": "통",
+      "storage": "fridge",
+      "added": "2026-12-29",
+      "expires": "2027-05-28",
+      "note": ""
+    },
+    {
+      "id": "itm_14a6089a",
+      "name": "카레",
+      "qty": 1.0,
+      "unit": "상자",
+      "storage": "pantry",
+      "added": "2026-12-29",
+      "expires": "2027-07-17",
+      "note": ""
+    },
+    {
+      "id": "itm_581bc0d9",
+      "name": "참치",
+      "qty": 2.0,
+      "unit": "캔",
+      "storage": "pantry",
+      "added": "2026-12-29",
+      "expires": "2027-10-25",
+      "note": ""
+    },
+    {
+      "id": "itm_f18e4fe4",
+      "name": "콩나물",
+      "qty": 1.0,
+      "unit": "봉",
+      "storage": "fridge",
+      "added": "2026-12-29",
+      "expires": "2027-01-02",
+      "note": ""
+    }
+  ],
+  "rescued": 0,
+  "wasted": 0,
+  "cooked": []
+}

@@ -1,0 +1,326 @@
+{
+  "version": 1,
+  "note": "House recipe library written for Mise — Korean home-cooking rescue dishes for solo cooks and busy kitchen prep. Core keys are canonical ingredient names matched by recipes.normalize_key().",
+  "recipes": [
+    {
+      "id": "doenjang-jjigae",
+      "name": "된장찌개",
+      "name_en": "Doenjang Stew",
+      "time_min": 15,
+      "tags": ["한그릇", "냉파 구조"],
+      "core": [
+        {"key": "된장", "amount": "1큰술"},
+        {"key": "두부", "amount": "반 모"},
+        {"key": "애호박", "amount": "반 개"},
+        {"key": "양파", "amount": "반 개"},
+        {"key": "대파", "amount": "1대"}
+      ],
+      "optional": ["감자", "마늘", "고춧가루"],
+      "steps": [
+        "냄비에 물 600ml를 붓고 된장을 풀어 끓인다.",
+        "애호박·양파·감자를 깍둑썰기해 넣고 5분 끓인다.",
+        "두부를 큼직하게 썰어 넣고 3분 더 끓인다.",
+        "대파를 넣고 한소끔 끓여 불을 끈다."
+      ],
+      "tip": "된장은 체에 걸러 풀면 국물이 깔끔해요."
+    },
+    {
+      "id": "kimchi-tofu-jjigae",
+      "name": "김치두부찌개",
+      "name_en": "Kimchi & Tofu Stew",
+      "time_min": 15,
+      "tags": ["한그릇", "냉파 구조"],
+      "core": [
+        {"key": "김치", "amount": "한 줌 (200g)"},
+        {"key": "두부", "amount": "반 모"},
+        {"key": "대파", "amount": "1대"},
+        {"key": "양파", "amount": "반 개"}
+      ],
+      "optional": ["돼지고기", "고춧가루", "마늘"],
+      "steps": [
+        "냄비에 기름을 두르고 김치를 3분 볶는다.",
+        "물 500ml를 붓고 끓인다.",
+        "두부를 큼직하게 썰어 넣고 5분 끓인다.",
+        "대파를 넣고 한소끔 더 끓여 마무리한다."
+      ],
+      "tip": "두부는 마지막에 넣어야 부서지지 않아요."
+    },
+    {
+      "id": "tofu-egg-ssim",
+      "name": "두부계란찜",
+      "name_en": "Steamed Tofu & Egg",
+      "time_min": 12,
+      "tags": ["부드러운", "냉파 구조"],
+      "core": [
+        {"key": "두부", "amount": "반 모"},
+        {"key": "계란", "amount": "2개"},
+        {"key": "대파", "amount": "약간"}
+      ],
+      "optional": ["소금", "참기름"],
+      "steps": [
+        "두부를 으깨고 계란 2개와 물 50ml를 섞는다.",
+        "소금으로 간을 하고 그릇에 담는다.",
+        "뚝배기나 찜기에 올려 중불에서 8분 찐다.",
+        "대파와 참기름을 올려 마무리한다."
+      ],
+      "tip": "전자레인지로 하면 4~5분이면 돼요."
+    },
+    {
+      "id": "kimchi-fried-rice",
+      "name": "김치볶음밥",
+      "name_en": "Kimchi Fried Rice",
+      "time_min": 10,
+      "tags": ["5분요리", "냉파 구조"],
+      "core": [
+        {"key": "김치", "amount": "한 줌"},
+        {"key": "밥", "amount": "1공기"},
+        {"key": "대파", "amount": "약간"}
+      ],
+      "optional": ["계란", "참기름", "김가루"],
+      "steps": [
+        "팬에 기름을 두르고 김치를 2분 볶는다.",
+        "밥을 넣고 고루 섞어 3분 더 볶는다.",
+        "참기름과 대파를 넣고 마무리한다.",
+        "취향껏 계란프라이를 올린다."
+      ],
+      "tip": "어제 지은 밥이 오히려 더 잘 볶여요."
+    },
+    {
+      "id": "egg-fried-rice",
+      "name": "계란볶음밥",
+      "name_en": "Egg Fried Rice",
+      "time_min": 10,
+      "tags": ["5분요리", "냉파 구조"],
+      "core": [
+        {"key": "계란", "amount": "2개"},
+        {"key": "밥", "amount": "1공기"},
+        {"key": "대파", "amount": "약간"}
+      ],
+      "optional": ["양파", "참기름", "김치"],
+      "steps": [
+        "팬에 기름을 두르고 대파를 볶아 향을 낸다.",
+        "계란을 풀어넣고 반쯤 익으면 밥을 넣는다.",
+        "간장 한 스푼으로 간하고 고루 볶는다."
+      ],
+      "tip": "밥을 넣기 전에 계란을 반만 익히는 게 포인트."
+    },
+    {
+      "id": "tofu-braised",
+      "name": "두부조림",
+      "name_en": "Braised Tofu",
+      "time_min": 15,
+      "tags": ["밑반찬", "냉파 구조"],
+      "core": [
+        {"key": "두부", "amount": "1모"},
+        {"key": "간장", "amount": "2큰술"},
+        {"key": "대파", "amount": "1대"},
+        {"key": "양파", "amount": "반 개"}
+      ],
+      "optional": ["고춧가루", "마늘", "참기름"],
+      "steps": [
+        "두부를 1cm 두께로 썰어 키친타월로 물기를 뺀다.",
+        "팬에 두부를 앞뒤로 노릇하게 굽는다.",
+        "간장·물 100ml·대파·양파를 넣고 5분 조린다."
+      ],
+      "tip": "물기를 빼야 부서지지 않고 잘 구워져요."
+    },
+    {
+      "id": "zucchini-jeon",
+      "name": "애호박전",
+      "name_en": "Zucchini Pancake",
+      "time_min": 12,
+      "tags": ["밑반찬", "냉파 구조"],
+      "core": [
+        {"key": "애호박", "amount": "1개"},
+        {"key": "밀가루", "amount": "3큰술"},
+        {"key": "계란", "amount": "1개"},
+        {"key": "소금", "amount": "약간"}
+      ],
+      "optional": ["참기름"],
+      "steps": [
+        "애호박을 0.5cm 원형으로 썰어 소금을 살짝 뿌린다.",
+        "밀가루 → 계란물 순서로 옷을 입힌다.",
+        "팬에 중약불로 앞뒤 노릇하게 부친다."
+      ],
+      "tip": "애호박 끝부분이 물러졌으면 잘라내고 쓰세요."
+    },
+    {
+      "id": "gamja-jeon",
+      "name": "감자전",
+      "name_en": "Potato Pancake",
+      "time_min": 20,
+      "tags": ["한끼", "냉파 구조"],
+      "core": [
+        {"key": "감자", "amount": "2개"},
+        {"key": "밀가루", "amount": "2큰술"},
+        {"key": "소금", "amount": "약간"}
+      ],
+      "optional": ["양파", "참기름"],
+      "steps": [
+        "감자를 강판에 갈아 물기를 살짝 따라낸다.",
+        "밀가루와 소금을 섞는다.",
+        "팬에 얇게 펴서 앞뒤로 노릇하게 부친다."
+      ],
+      "tip": "간 감자에 양파를 조금 넣으면 단맛이 살아요."
+    },
+    {
+      "id": "tuna-mayo-bowl",
+      "name": "참치마요덮밥",
+      "name_en": "Tuna Mayo Rice Bowl",
+      "time_min": 5,
+      "tags": ["5분요리", "한그릇"],
+      "core": [
+        {"key": "참치", "amount": "1캔"},
+        {"key": "밥", "amount": "1공기"},
+        {"key": "마요네즈", "amount": "2큰술"}
+      ],
+      "optional": ["계란", "김가루", "간장"],
+      "steps": [
+        "그릇에 따뜻한 밥을 담는다.",
+        "참치의 기름을 빼고 마요네즈와 섞는다.",
+        "밥 위에 올리고 김가루를 뿌린다."
+      ],
+      "tip": "간장 반 스푼이 있으면 짠맛이 잡혀요."
+    },
+    {
+      "id": "budae-jjigae",
+      "name": "부대찌개",
+      "name_en": "Army Stew",
+      "time_min": 20,
+      "tags": ["한그릇", "냉파 구조"],
+      "core": [
+        {"key": "김치", "amount": "한 줌"},
+        {"key": "소시지", "amount": "3개"},
+        {"key": "두부", "amount": "반 모"},
+        {"key": "대파", "amount": "1대"},
+        {"key": "양파", "amount": "반 개"}
+      ],
+      "optional": ["라면사리", "고추장", "고춧가루"],
+      "steps": [
+        "냄비에 김치·소시지·두부·양파를 가지런히 담는다.",
+        "고추장 1큰술과 물 600ml를 넣고 끓인다.",
+        "라면사리와 대파를 넣고 3분 더 끓인다."
+      ],
+      "tip": "우유를 조금 넣으면 국물이 부드러워져요."
+    },
+    {
+      "id": "curry",
+      "name": "카레",
+      "name_en": "Curry Rice",
+      "time_min": 25,
+      "tags": ["한그릇", "냉파 구조"],
+      "core": [
+        {"key": "카레", "amount": "1상자"},
+        {"key": "감자", "amount": "2개"},
+        {"key": "양파", "amount": "1개"},
+        {"key": "당근", "amount": "1개"}
+      ],
+      "optional": ["밥", "돼지고기"],
+      "steps": [
+        "감자·양파·당근을 깍둑썰기한다.",
+        "냄비에 채소를 볶고 물 500ml를 부어 10분 끓인다.",
+        "불을 끄고 카레를 풀어 넣은 뒤 5분 더 끓인다."
+      ],
+      "tip": "카레를 넣고 나서는 타지 않게 잘 저어 주세요."
+    },
+    {
+      "id": "kongnamul-guk",
+      "name": "콩나물국",
+      "name_en": "Beansprout Soup",
+      "time_min": 12,
+      "tags": ["한그릇", "해장"],
+      "core": [
+        {"key": "콩나물", "amount": "한 줌"},
+        {"key": "대파", "amount": "1대"},
+        {"key": "멸치육수", "amount": "600ml"},
+        {"key": "마늘", "amount": "1쪽"}
+      ],
+      "optional": ["두부", "고춧가루", "소금"],
+      "steps": [
+        "육수에 콩나물을 넣고 5분 끓인다.",
+        "마늘과 대파를 넣고 3분 더 끓인다.",
+        "소금으로 간을 맞춘다."
+      ],
+      "tip": "콩나물은 뚜껑을 닫고 끓여야 비린내가 덜해요."
+    },
+    {
+      "id": "jeyuk-bokkeum",
+      "name": "제육볶음",
+      "name_en": "Spicy Pork Stir-fry",
+      "time_min": 20,
+      "tags": ["한끼", "밥도둑"],
+      "core": [
+        {"key": "돼지고기", "amount": "300g"},
+        {"key": "양파", "amount": "1개"},
+        {"key": "고추장", "amount": "2큰술"},
+        {"key": "대파", "amount": "1대"},
+        {"key": "마늘", "amount": "3쪽"}
+      ],
+      "optional": ["고춧가루", "참기름", "당근"],
+      "steps": [
+        "돼지고기에 고추장·마늘로 밑간한다.",
+        "팬에 고기를 볶다가 양파를 넣는다.",
+        "대파를 넣고 한소끔 더 볶는다."
+      ],
+      "tip": "고기를 냉동에서 꺼냈다면 반쯤 녹은 상태가 썰기 좋아요."
+    },
+    {
+      "id": "tomato-egg",
+      "name": "토마토계란볶음",
+      "name_en": "Tomato & Egg Stir-fry",
+      "time_min": 10,
+      "tags": ["5분요리", "밥도둑"],
+      "core": [
+        {"key": "토마토", "amount": "2개"},
+        {"key": "계란", "amount": "2개"},
+        {"key": "대파", "amount": "약간"}
+      ],
+      "optional": ["소금", "참기름"],
+      "steps": [
+        "토마토를 큼직하게 썬다.",
+        "팬에 계란을 먼저 익혀 덜어낸다.",
+        "토마토를 볶다가 계란을 다시 넣고 함께 볶는다."
+      ],
+      "tip": "토마토가 무르면 국물이 나와 밥에 잘 어울려요."
+    },
+    {
+      "id": "green-onion-jeon",
+      "name": "대파전",
+      "name_en": "Scallion Pancake",
+      "time_min": 12,
+      "tags": ["5분요리", "냉파 구조"],
+      "core": [
+        {"key": "대파", "amount": "1단"},
+        {"key": "밀가루", "amount": "4큰술"},
+        {"key": "계란", "amount": "1개"}
+      ],
+      "optional": ["소금", "참기름"],
+      "steps": [
+        "대파를 5cm 길이로 썬다.",
+        "밀가루·계란·물 3큰술로 반죽한다.",
+        "팬에 대파를 넓게 펴고 반죽을 부어 앞뒤로 부친다."
+      ],
+      "tip": "대파 끝이 시들었으면 잘라내고 써도 돼요."
+    },
+    {
+      "id": "omelet",
+      "name": "오믈렛",
+      "name_en": "Quick Omelet",
+      "time_min": 8,
+      "tags": ["아침", "5분요리"],
+      "core": [
+        {"key": "계란", "amount": "2개"},
+        {"key": "양파", "amount": "약간"},
+        {"key": "치즈", "amount": "1장"},
+        {"key": "버터", "amount": "1조각"}
+      ],
+      "optional": ["소금", "대파"],
+      "steps": [
+        "계란을 풀고 양파를 다져 섞는다.",
+        "팬에 버터를 녹여 계란물을 부는다.",
+        "치즈를 올리고 반으로 접어 마무리한다."
+      ],
+      "tip": "약불에서 천천히 익혀야 부드러워요."
+    }
+  ]
+}
